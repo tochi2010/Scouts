@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local-only instructions and scouting data
+.agents/
+public/scout-data/

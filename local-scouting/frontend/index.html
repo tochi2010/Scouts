@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tamán Keet · Captura AI</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="http://127.0.0.1:5173/"><span class="brand-mark">TK</span><span><small>TAMÁN KEET</small><strong>FTC BIOBUZZ · CAPTURA AI</strong></span></a>
+    <div class="nav-actions"><a href="http://127.0.0.1:5173/">Volver a scouting</a><span id="health" class="pill">Conectando…</span></div>
+  </nav>
+  <main>
+    <header class="hero"><div><span class="eyebrow">SCOUTING AUTÓNOMO · 2026–2027</span><h1>Centro de captura</h1><p>Detecta la trompeta, recorta el partido y analiza la cancha con NVIDIA NIM.</p></div><div class="hero-number">AI</div></header>
+    <section id="cards" class="cards"></section>
+    <section class="section-block">
+      <div class="section-head"><div><span class="step">1</span><h2>Fuente del partido</h2></div><span class="muted">YouTube, Twitch o archivo local</span></div>
+      <div class="grid">
+        <article><span class="card-kicker">ARCHIVO</span><h3>Importar video</h3><form id="upload"><input type="file" name="file" accept="video/*" required><button>Importar MP4/VOD</button></form><p id="uploadMsg" class="muted"></p></article>
+        <article><span class="card-kicker">DIRECTO</span><h3>YouTube</h3><form id="youtubeLive"><input name="url" type="url" placeholder="Enlace público de YouTube" required><input name="name" placeholder="Nombre del evento" value="youtube_live"><button>Iniciar YouTube</button></form></article>
+        <article><span class="card-kicker">DIRECTO</span><h3>Twitch</h3><form id="twitchLive"><input name="url" type="url" placeholder="https://twitch.tv/canal" required><input name="name" placeholder="Nombre del evento" value="twitch_live"><button>Iniciar Twitch</button></form><button type="button" id="stopLive" class="secondary">Detener captura</button><p id="liveMsg" class="muted">Los recortes se guardan en el disco E:.</p></article>
+        <article><span class="card-kicker">MANUAL</span><h3>Crear match</h3><form id="match"><input name="match_number" placeholder="Match #" required><div class="team-row"><input name="red_1" placeholder="RED_1"><input name="red_2" placeholder="RED_2"></div><div class="team-row"><input name="blue_1" placeholder="BLUE_1"><input name="blue_2" placeholder="BLUE_2"></div><button>Guardar match</button></form></article>
+      </div>
+    </section>
+    <section class="section-block process"><div class="section-head"><div><span class="step">2</span><h2>Proceso en tiempo real</h2></div><span id="streamState" class="pill">Sin captura</span></div><div class="process-grid"><div class="preview"><img id="streamFrame" alt="Vista previa del directo" hidden><p id="processText" class="muted">Esperando una captura…</p></div><pre id="streamLog">Sin eventos todavía.</pre></div></section>
+    <section class="section-block"><div class="section-head"><div><span class="step">3</span><h2>Partidos analizados</h2></div><button id="export" class="secondary">Exportar JSON + CSV</button></div><div id="matches" class="table-wrap"></div></section>
+    <section class="section-block"><div class="section-head"><div><span class="step">4</span><h2>Proveedores AI</h2></div><span class="muted">Estado de las integraciones</span></div><div id="providers" class="provider-grid"></div></section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

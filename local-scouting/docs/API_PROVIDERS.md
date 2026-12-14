@@ -1,0 +1,2 @@
+# Proveedores
+LOCAL_ONLY es el modo por defecto y no requiere claves. Gemini analiza los recortes de video. Después, NVIDIA NIM revisa ocho fotogramas con tiempo, conserva el análisis original y registra acuerdos, suplementos y conflictos. Los suplementos solo se incorporan a `reviewed_analysis` cuando el valor de Gemini era null, NVIDIA aporta evidencia y la confianza es al menos 0.8. No se imprimen secretos. Twitch se marca disponible cuando existen sus credenciales.

@@ -1,0 +1,2 @@
+# Arquitectura
+FastAPI sirve el dashboard y API. SQLite conserva metadata, matches, observaciones y revisiones. Los videos viven en recordings/; exportaciones en exports/. Los adaptadores externos se representan inicialmente por estado de capacidades para que el modo local no dependa de credenciales. El siguiente paso de captura es un worker separado que escriba segmentos y cree jobs idempotentes.

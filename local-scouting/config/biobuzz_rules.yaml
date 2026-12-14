@@ -1,0 +1,24 @@
+season: 2026-2027
+game: BIOBUZZ
+manual_version: "TU10"
+manual_updated: "2026-11-19"
+source_url: https://ftc-resources.firstinspires.org/ftc/game
+analysis_policy:
+  unknown_is_null: true
+  alliance_score_is_not_robot_score: true
+  human_review_required_for_low_confidence: true
+phases:
+  - AUTONOMOUS
+  - TELEOP
+  - ENDGAME
+actions:
+  - LEAVE
+  - PARK
+  - HIVE_TIP
+  - LAUNCH_ATTEMPT
+  - LAUNCH_SUCCESS
+  - GARDEN
+  - FLOWERS
+  - NECTAR
+  - DEFENSE
+  - MOBILITY

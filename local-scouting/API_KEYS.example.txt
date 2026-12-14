@@ -1,0 +1,10 @@
+# Copia este archivo como API_KEYS.txt y completa solo las claves que uses.
+# Conserva el formato NOMBRE=valor. Reinicia los servicios despues de editarlo.
+GEMINI_API_KEY=
+NVIDIA_API_KEY=
+TWITCH_CLIENT_ID=
+TWITCH_CLIENT_SECRET=
+ROBOFLOW_API_KEY=
+
+# FTCScout es publico. Pon el codigo del evento, no una clave.
+FTCSCOUT_EVENT_CODE=

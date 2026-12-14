@@ -1,0 +1,2 @@
+# Limitaciones
+No existe aún un detector entrenado para distinguir cuatro robots BIOBUZZ, OCR de marcador, tracker persistente, llamada Gemini/NVIDIA, publicación GitHub o skill Hermes. Se añadió descubrimiento de eventos FTCScout y una captura live preparada, pero la captura queda bloqueada hasta instalar FFmpeg. El dashboard y API son funcionales para el flujo manual/auditable. Las métricas no son predicciones de victoria ni puntuaciones oficiales.

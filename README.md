@@ -1,32 +1,13 @@
-# React + TypeScript + Vite
+# FTC Scouting
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The repository contains the Tamán Keet FRC/FTC scouting PWA and a local video-analysis package.
 
-Currently, two official plugins are available:
+## PWA
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Install dependencies with `npm ci` and run the development server with `npm run dev`. Changes pushed to `master` are published to GitHub Pages by the repository workflow.
 
-## React Compiler
+## Local video analysis
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The [`local-scouting`](local-scouting/README.md) package contains the FastAPI backend, FFmpeg/Qwen local analysis, and the n8n workflow export. It is designed to run on a scouting PC and is not deployed to GitHub Pages. Setup and privacy notes are in that folder's README.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The repository intentionally excludes recordings, generated scouting data, model weights, credentials, and local environment files.

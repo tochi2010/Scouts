@@ -1,0 +1,236 @@
+{
+  "name": "FTC Scout · Análisis local de videos",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cb72addf-e45c-4ea0-baec-f69ff63501c4",
+              "leftValue": "={{$json.complete}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        896,
+        48
+      ],
+      "id": "92ab4a1e-62ad-44aa-9113-a83df07182f4",
+      "name": "6. ¿Análisis terminado?"
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        48
+      ],
+      "id": "f1d893f7-5829-4959-b216-dbe119af5aec",
+      "name": "4. Espera análisis local",
+      "webhookId": "5144f3ca-961f-4da0-9865-8de09ab4f5f9"
+    },
+    {
+      "parameters": {
+        "url": "=http://127.0.0.1:8000/api/recordings/{{$json.recording_id}}/status",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        672,
+        48
+      ],
+      "id": "bd1327ec-3cb0-4e22-a83c-5d13442b000a",
+      "name": "5. Leer estado y JSON"
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/automation/discover-recordings",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -240,
+        -192
+      ],
+      "id": "8a530f82-f462-4b65-b94b-fd613faff05e",
+      "name": "1. Escanear carpeta local"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "recordings",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        -16,
+        -192
+      ],
+      "id": "85840b7b-5a28-4134-b56e-54f2d86be5fa",
+      "name": "2. Un video por ejecución"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://127.0.0.1:8000/api/recordings/{{$json.body.recording_id}}/analyze-local",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        48
+      ],
+      "id": "943617a5-885f-4362-b671-288a4b0f97a1",
+      "name": "3. Encolar análisis Qwen local"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -464,
+        -192
+      ],
+      "id": "010da2b5-4bea-4b73-a6a6-1c9c6f9c5645",
+      "name": "Cada minuto: revisar carpeta local"
+    },
+    {
+      "parameters": {
+        "content": "## Análisis local de scouting\nCada minuto n8n revisa la carpeta de grabaciones y envía cada video nuevo a la app local.\n\nLa app usa FFmpeg para muestrear el partido y Qwen3.5-4B en esta PC para analizarlo. Guarda un JSON por robot y archivos de evidencia en `exports/n8n_review/`. Los videos no salen de la computadora."
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        304,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "7387fbcf-306c-4a00-8d78-541d84d3a752",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "6. ¿Análisis terminado?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "4. Espera análisis local",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Espera análisis local": {
+      "main": [
+        [
+          {
+            "node": "5. Leer estado y JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. Leer estado y JSON": {
+      "main": [
+        [
+          {
+            "node": "6. ¿Análisis terminado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Escanear carpeta local": {
+      "main": [
+        [
+          {
+            "node": "2. Un video por ejecución",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Un video por ejecución": {
+      "main": [
+        [
+          {
+            "node": "3. Encolar análisis Qwen local",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Encolar análisis Qwen local": {
+      "main": [
+        [
+          {
+            "node": "4. Espera análisis local",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cada minuto: revisar carpeta local": {
+      "main": [
+        [
+          {
+            "node": "1. Escanear carpeta local",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ba76cc9f-e704-4b53-9d1b-d56f9ef88dda",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "576c75df04d828fe19656fa6dac798cd8a4807d9c150e36a136248b251702ed3"
+  },
+  "nodeGroups": [],
+  "id": "lG3qdQZeDcVH48yu",
+  "tags": []
+}
